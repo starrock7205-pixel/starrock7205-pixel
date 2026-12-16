@@ -5,14 +5,44 @@
   "role": "AI Builder & Security Researcher | Shipping on Constrained Hardware",
   "location": "Hyderabad, India",
   "aboutCommits": [
-    { "hash": "9f4a2c1", "msg": "shipping Pulse-OS (offline EN/HI/TE workspace) & CyberShield", "when": "now" },
-    { "hash": "7c18e04", "msg": "ZPHS root · built AI & security tools on a legacy i3 + 4GB RAM rig", "when": "edge" },
-    { "hash": "5b90d3a", "msg": "shipped Ustaad, VyaparSetu, Paytm Flow AI & ScanLens AI", "when": "recent" },
-    { "hash": "2e41a88", "msg": "Google Student Ambassador (GID 7068) · execution over pedigree", "when": "2026" }
+    {
+      "hash": "9f4a2c1",
+      "msg": "shipping Pulse-OS (offline EN/HI/TE workspace) & CyberShield",
+      "when": "now"
+    },
+    {
+      "hash": "7c18e04",
+      "msg": "ZPHS root \u00b7 built AI & security tools on a legacy i3 + 4GB RAM rig",
+      "when": "edge"
+    },
+    {
+      "hash": "5b90d3a",
+      "msg": "shipped Ustaad, VyaparSetu, Paytm Flow AI & ScanLens AI",
+      "when": "recent"
+    },
+    {
+      "hash": "2e41a88",
+      "msg": "Google Student Ambassador (GID 7068) \u00b7 execution over pedigree",
+      "when": "2026"
+    }
   ],
   "stack": [
-    "Kali Linux", "Python", "Django", "JavaScript", "Bash", "Zsh", "Ollama", "Cloudflare",
-    "Git", "Node.js", "HTML5", "CSS3", "GraphQL", "Linux CLI", "AI Agents", "Adversarial"
+    "Kali Linux",
+    "Python",
+    "Django",
+    "JavaScript",
+    "Bash",
+    "Zsh",
+    "Ollama",
+    "Cloudflare",
+    "Git",
+    "Node.js",
+    "HTML5",
+    "CSS3",
+    "GraphQL",
+    "Linux CLI",
+    "AI Agents",
+    "Adversarial"
   ],
   "projects": [
     {
@@ -21,7 +51,11 @@
       "description": "Offline-first multilingual workspace & crisis triage system.",
       "language": "JavaScript",
       "color": "#f59e0b",
-      "tags": ["Offline-AI", "Multilingual", "Triage"]
+      "tags": [
+        "Offline-AI",
+        "Multilingual",
+        "Triage"
+      ]
     },
     {
       "name": "Ustaad",
@@ -29,7 +63,11 @@
       "description": "Camera-based AI safety copilot for skilled field workers.",
       "language": "Python",
       "color": "#ef4444",
-      "tags": ["Vision-AI", "Safety", "Field-Ops"]
+      "tags": [
+        "Vision-AI",
+        "Safety",
+        "Field-Ops"
+      ]
     },
     {
       "name": "VyaparSetu",
@@ -37,7 +75,11 @@
       "description": "Deterministic AI workflow engine with structured JSON guardrails.",
       "language": "JavaScript",
       "color": "#eab308",
-      "tags": ["Guardrails", "JSON", "Workflows"]
+      "tags": [
+        "Guardrails",
+        "JSON",
+        "Workflows"
+      ]
     },
     {
       "name": "ScanLens AI",
@@ -45,13 +87,33 @@
       "description": "Real-time QR & barcode scanner on edge workers.",
       "language": "JavaScript",
       "color": "#f97316",
-      "tags": ["Edge", "Computer-Vision", "Web"]
+      "tags": [
+        "Edge",
+        "Computer-Vision",
+        "Web"
+      ]
     }
   ],
   "links": [
-    { "label": "GitHub", "url": "https://github.com/starrock7205-pixel", "code": "GH" },
-    { "label": "Instagram", "url": "https://instagram.com", "code": "IG" },
-    { "label": "LinkedIn", "url": "https://linkedin.com", "code": "IN" },
-    { "label": "Email", "url": "mailto:hello@example.com", "code": "EM" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/starrock7205-pixel",
+      "code": "GH"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/YOUR_HANDLE",
+      "code": "IG"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/YOUR_HANDLE",
+      "code": "IN"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:YOUR_EMAIL@gmail.com",
+      "code": "EM"
+    }
   ]
 }
