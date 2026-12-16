@@ -2,13 +2,13 @@
   "username": "starrock7205-pixel",
   "shortName": "YASHWANT",
   "fullName": "Boya Yashwanth Kumar",
-  "role": "AI Builder & Security Researcher | Offline AI, Agents & Red Teaming",
+  "role": "AI Builder & Security Researcher | Shipping on Constrained Hardware",
   "location": "Hyderabad, India",
   "aboutCommits": [
     { "hash": "9f4a2c1", "msg": "shipping Pulse-OS (offline EN/HI/TE workspace) & CyberShield", "when": "now" },
-    { "hash": "7c18e04", "msg": "red-teaming LLMs, adversarial ML & low-resource local models", "when": "this week" },
-    { "hash": "5b90d3a", "msg": "built & shipped Ustaad, VyaparSetu, Paytm Flow AI & ScanLens AI", "when": "recent" },
-    { "hash": "2e41a88", "msg": "Google Student Ambassador (GID 7068) · fast-shipping builder", "when": "2026" }
+    { "hash": "7c18e04", "msg": "ZPHS root · built AI & security tools on a legacy i3 + 4GB RAM rig", "when": "edge" },
+    { "hash": "5b90d3a", "msg": "shipped Ustaad, VyaparSetu, Paytm Flow AI & ScanLens AI", "when": "recent" },
+    { "hash": "2e41a88", "msg": "Google Student Ambassador (GID 7068) · execution over pedigree", "when": "2026" }
   ],
   "stack": [
     "Kali Linux", "Python", "Django", "JavaScript", "Bash", "Zsh", "Ollama", "Cloudflare",
