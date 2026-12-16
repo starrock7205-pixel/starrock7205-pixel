@@ -101,18 +101,18 @@
       "code": "GH"
     },
     {
-      "label": "Instagram",
-      "url": "https://instagram.com/YOUR_HANDLE",
-      "code": "IG"
-    },
-    {
       "label": "LinkedIn",
-      "url": "https://linkedin.com/in/YOUR_HANDLE",
+      "url": "https://www.linkedin.com/in/b-yashwanth-kumar-162264302",
       "code": "IN"
     },
     {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/yashwanth_kumar_az/",
+      "code": "IG"
+    },
+    {
       "label": "Email",
-      "url": "mailto:YOUR_EMAIL@gmail.com",
+      "url": "mailto:starrock7205@gmail.com",
       "code": "EM"
     }
   ]
