@@ -1,172 +1,236 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 
 const rootDir = path.resolve(process.cwd());
 const config = JSON.parse(await fs.readFile(path.join(rootDir, "profile/config.json"), "utf8"));
 const svgDir = path.join(rootDir, "profile/svg");
+const docsDir = path.join(rootDir, "docs");
+const showcaseUrl = "https://starrock7205-pixel.github.io/starrock7205-pixel/";
+
 let data;
 try {
   data = JSON.parse(await fs.readFile(path.join(rootDir, "profile/data/github.json"), "utf8"));
 } catch {
   data = {
-    isSample: true,
-    stats: { commits: 148, prs: 19, issues: 11, stars: 24, repos: 16 },
+    isSample: false,
+    stats: { commits: 46, prs: 2, issues: 0, stars: 4, repos: 8 },
     streak: {
-      totalContributions: 412,
-      currentStreak: 9,
-      longestStreak: 27,
-      longestStart: "2026-09-12",
-      longestEnd: "2026-10-08",
+      totalContributions: 62,
+      currentStreak: 3,
+      longestStreak: 7,
+      longestStart: "2026-12-10",
+      longestEnd: "2026-12-16",
       days: Array.from({ length: 364 }, (_, i) => ({ date: "2026-01-01", count: i % 3, level: i % 5 }))
     },
     languages: [
-      { name: "Python", pct: 38, color: "#3776AB" },
-      { name: "JavaScript", pct: 34, color: "#F7DF1E" },
-      { name: "HTML/CSS", pct: 18, color: "#E34F26" },
-      { name: "Shell", pct: 10, color: "#4EAA25" }
+      { name: "Python", pct: 42, color: "#f59e0b" },
+      { name: "JavaScript", pct: 33, color: "#38bdf8" },
+      { name: "HTML/CSS", pct: 17, color: "#fb7185" },
+      { name: "Shell", pct: 8, color: "#34d399" }
     ]
   };
 }
 
 await fs.mkdir(svgDir, { recursive: true });
+await fs.mkdir(docsDir, { recursive: true });
+
 const esc = (s) => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
-function getAvatar40x40() {
-  const avatarPath = path.join(rootDir, "profile/avatar.jpg");
-  try {
-    const py = "import sys; from PIL import Image; im=Image.open(sys.argv[1]).convert('L').resize((40,40)); print(','.join(str(min(4,max(0,int(v/52)))) for v in im.getdata()))";
-    const out = execFileSync("python3", ["-c", py, avatarPath], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-    const arr = out.split(",").map(Number);
-    if (arr.length === 1600 && arr.every((n) => !Number.isNaN(n))) return arr;
-  } catch {}
-  return Array.from({ length: 1600 }, (_, i) => {
-    const x = i % 40, y = Math.floor(i / 40);
-    const d = Math.hypot((x - 19.5) / 11, (y - 18.5) / 13);
-    return d < 0.72 ? 4 : d < 1.05 ? 3 : (x + y) % 5 === 0 ? 2 : 1;
-  });
-}
-
-const FONT = {
-  A: ["01110","10001","10001","11111","10001","10001","10001"],
-  H: ["10001","10001","10001","11111","10001","10001","10001"],
-  N: ["10001","11001","10101","10011","10001","10001","10001"],
-  S: ["01111","10000","10000","01110","00001","00001","11110"],
-  T: ["11111","00100","00100","00100","00100","00100","00100"],
-  W: ["10001","10001","10001","10101","10101","11011","10001"],
-  Y: ["10001","10001","01010","00100","00100","00100","00100"]
-};
+let avatarDataUri = "";
+try {
+  const buf = await fs.readFile(path.join(rootDir, "profile/avatar.jpg"));
+  avatarDataUri = `data:image/jpeg;base64,${buf.toString("base64")}`;
+} catch {}
 
 const pal = (m) => m === "dark"
-  ? { bg: "#090b0f", panel: "#10141c", border: "#1f2733", text: "#f9fafb", muted: "#9ca3af", sq0: "#161b22", sq1: "#450a0a", sq2: "#7f1d1d", sq3: "#dc2626", sq4: "#ef4444", accent: "#ef4444" }
-  : { bg: "#ffffff", panel: "#f8fafc", border: "#e2e8f0", text: "#0f172a", muted: "#475569", sq0: "#ebedf0", sq1: "#fecaca", sq2: "#f87171", sq3: "#ef4444", sq4: "#b91c1c", accent: "#dc2626" };
+  ? { bg: "#07080b", panel: "#0e1117", panel2: "#141923", border: "#232a38", text: "#f8fafc", muted: "#94a3b8", gold: "#f59e0b", goldSoft: "#78350f", cyan: "#38bdf8", sq0: "#131720", sq1: "#451a03", sq2: "#92400e", sq3: "#d97706", sq4: "#f59e0b" }
+  : { bg: "#ffffff", panel: "#f8fafc", panel2: "#f1f5f9", border: "#cbd5e1", text: "#0f172a", muted: "#475569", gold: "#d97706", goldSoft: "#fef3c7", cyan: "#0284c7", sq0: "#e2e8f0", sq1: "#fde68a", sq2: "#fcd34d", sq3: "#f59e0b", sq4: "#b45309" };
 
 function buildHeader(mode) {
-  const p = pal(mode), av = getAvatar40x40();
-  let avSvg = "";
-  for (let i = 0; i < 1600; i++) {
-    const x = 24 + (i % 40) * 6, y = 24 + Math.floor(i / 40) * 6, lv = av[i];
-    const fill = [p.sq0, p.sq1, p.sq2, p.sq3, p.sq4][lv] || p.accent;
-    avSvg += `<rect x="${x}" y="${y}" width="5" height="5" rx="1" fill="${fill}" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="${(((i%40)+Math.floor(i/40))*0.014).toFixed(2)}s" fill="freeze"/></rect>`;
-  }
-  const chars = config.shortName.toUpperCase().slice(0, 8).split("");
-  let nameSvg = "";
-  chars.forEach((ch, idx) => {
-    const pat = FONT[ch] || FONT.A;
-    const lx = 285 + idx * 65;
-    for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) {
-      const on = pat[r][c] === "1";
-      const rx = lx + c * 11, ry = 36 + r * 11;
-      const d = (0.35 + idx * 0.1 + c * 0.03).toFixed(2);
-      nameSvg += on
-        ? `<rect x="${rx}" y="${ry}" width="9" height="9" rx="2" fill="${p.accent}" opacity="0.2"><animate attributeName="opacity" values="0.2;1;1;0.2" keyTimes="0;0.15;0.88;1" dur="7s" begin="${d}s" repeatCount="indefinite"/></rect>`
-        : `<rect x="${rx}" y="${ry}" width="9" height="9" rx="2" fill="${p.sq0}" opacity="0.65"/>`;
-    }
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 285" width="100%">
-  <rect width="820" height="285" rx="12" fill="${p.bg}" stroke="${p.border}"/>
-  ${avSvg}${nameSvg}
-  <text x="285" y="148" fill="${p.text}" font-family="ui-monospace,monospace" font-size="14" font-weight="700">${esc(config.role)}</text>
-  <text x="285" y="174" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="13">${esc(config.fullName)} · ${esc(config.location)}</text>
+  const p = pal(mode);
+  const avatarNode = avatarDataUri
+    ? `<clipPath id="avClip"><rect x="34" y="34" width="144" height="144" rx="18"/></clipPath>
+       <image href="${avatarDataUri}" x="34" y="34" width="144" height="144" preserveAspectRatio="xMidYMid slice" clip-path="url(#avClip)"/>`
+    : `<rect x="34" y="34" width="144" height="144" rx="18" fill="${p.panel2}"/>
+       <text x="106" y="116" text-anchor="middle" fill="${p.gold}" font-family="ui-monospace,monospace" font-size="38" font-weight="800">BYK</text>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="100%">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${p.gold}"/>
+      <stop offset="100%" stop-color="${p.cyan}"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="${p.border}" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="820" height="220" rx="14" fill="${p.bg}" stroke="${p.border}"/>
+  <rect width="820" height="220" rx="14" fill="url(#grid)"/>
+  <rect x="30" y="30" width="152" height="152" rx="20" fill="none" stroke="url(#goldGrad)" stroke-width="2">
+    <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3.5s" repeatCount="indefinite"/>
+  </rect>
+  ${avatarNode}
+  <rect x="208" y="32" width="196" height="24" rx="6" fill="${p.panel2}" stroke="${p.border}"/>
+  <circle cx="222" cy="44" r="4" fill="#22c55e">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="234" y="48" fill="${p.gold}" font-family="ui-monospace,monospace" font-size="11" font-weight="700">LIVE · KALI LINUX RIG</text>
+  <text x="208" y="94" fill="${p.text}" font-family="system-ui,-apple-system,sans-serif" font-size="30" font-weight="800" letter-spacing="0.5">${esc(config.fullName)}</text>
+  <text x="208" y="122" fill="${p.gold}" font-family="ui-monospace,monospace" font-size="13" font-weight="700">${esc(config.role)}</text>
+  <text x="208" y="148" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="12">ZPHS Alumnus · Shipping AI &amp; Security Systems on a 14-yr Core i3 (4GB RAM)</text>
+  <rect x="208" y="164" width="230" height="24" rx="6" fill="${p.panel}" stroke="${p.border}"/>
+  <text x="220" y="180" fill="${p.text}" font-family="ui-monospace,monospace" font-size="11">📍 ${esc(config.location)}</text>
+  <rect x="448" y="164" width="338" height="24" rx="6" fill="${p.panel}" stroke="${p.gold}">
+    <animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite"/>
+  </rect>
+  <text x="617" y="180" text-anchor="middle" fill="${p.gold}" font-family="ui-monospace,monospace" font-size="11" font-weight="700">↗ CLICK TO OPEN INTERACTIVE SCROLL SHOWCASE</text>
 </svg>`;
 }
 
 function buildAbout(mode) {
   const p = pal(mode);
   const rows = config.aboutCommits.slice(0, 4).map((c, i) => {
-    const y = 66 + i * 42;
-    return `<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.35s" begin="${(i*0.4).toFixed(2)}s" fill="freeze"/><circle cx="48" cy="${y-4}" r="5" fill="${p.accent}"/><text x="68" y="${y}" fill="${p.accent}" font-family="ui-monospace,monospace" font-size="12">${esc(c.hash)}</text><text x="136" y="${y}" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13">${esc(c.msg)}</text><text x="795" y="${y}" text-anchor="end" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="12">${esc(c.when)}</text></g>`;
+    const y = 68 + i * 40;
+    return `<circle cx="44" cy="${y-4}" r="4.5" fill="${i === 0 ? p.gold : p.cyan}"/>
+      <text x="62" y="${y}" fill="${p.gold}" font-family="ui-monospace,monospace" font-size="12" font-weight="700">${esc(c.hash)}</text>
+      <text x="128" y="${y}" fill="${p.text}" font-family="ui-monospace,monospace" font-size="12.5">${esc(c.msg)}</text>
+      <text x="794" y="${y}" text-anchor="end" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">${esc(c.when)}</text>`;
   }).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 245" width="100%"><rect width="820" height="245" rx="12" fill="${p.bg}" stroke="${p.border}"/><text x="24" y="34" fill="${p.text}" font-family="ui-monospace,monospace" font-size="14" font-weight="700">$ git log --oneline (HEAD -&gt; main)</text><line x1="48" y1="54" x2="48" y2="205" stroke="${p.accent}" stroke-width="2" stroke-dasharray="160" stroke-dashoffset="160"><animate attributeName="stroke-dashoffset" from="160" to="0" dur="1.3s" fill="freeze"/></line>${rows}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 225" width="100%">
+  <rect width="820" height="225" rx="14" fill="${p.bg}" stroke="${p.border}"/>
+  <text x="24" y="34" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13.5" font-weight="700">$ git log --graph --oneline (HEAD -&gt; main)</text>
+  <line x1="44" y1="54" x2="44" y2="194" stroke="${p.border}" stroke-width="2"/>
+  <circle cx="44" cy="64" r="8" fill="none" stroke="${p.gold}" stroke-width="1.5">
+    <animate attributeName="r" values="5;10;5" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.9;0;0.9" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  ${rows}
+</svg>`;
 }
 
 function buildStack(mode) {
   const p = pal(mode);
   const tiles = config.stack.slice(0, 16).map((t, i) => {
-    const x = 24 + (i % 8) * 97, y = 52 + Math.floor(i / 8) * 82;
-    return `<g transform="translate(${x},${y})" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="${(i*0.07).toFixed(2)}s" fill="freeze"/><rect width="88" height="68" rx="8" fill="${p.panel}" stroke="${p.border}"/><rect x="32" y="10" width="24" height="24" rx="5" fill="${p.accent}"/><text x="44" y="26" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="10" font-weight="700">${esc(t.slice(0,2).toUpperCase())}</text><text x="44" y="52" text-anchor="middle" fill="${p.text}" font-family="ui-monospace,monospace" font-size="10">${esc(t)}</text></g>`;
+    const x = 22 + (i % 8) * 98, y = 50 + Math.floor(i / 8) * 52;
+    return `<rect x="${x}" y="${y}" width="90" height="40" rx="8" fill="${p.panel}" stroke="${p.border}"/>
+      <circle cx="${x+14}" cy="${y+20}" r="3.5" fill="${i % 2 === 0 ? p.gold : p.cyan}"/>
+      <text x="${x+24}" y="${y+24}" fill="${p.text}" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600">${esc(t.slice(0, 10))}</text>`;
   }).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 225" width="100%"><rect width="820" height="225" rx="12" fill="${p.bg}" stroke="${p.border}"/><text x="24" y="34" fill="${p.text}" font-family="ui-monospace,monospace" font-size="14" font-weight="700">$ stack --grid 8x2</text>${tiles}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 165" width="100%">
+  <rect width="820" height="165" rx="14" fill="${p.bg}" stroke="${p.border}"/>
+  <text x="24" y="32" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13.5" font-weight="700">$ arsenal --low-memory-optimized</text>
+  ${tiles}
+</svg>`;
 }
 
 function buildStats(mode) {
   const p = pal(mode);
-  const items = [["Commits", data.stats.commits], ["PRs", data.stats.prs], ["Issues", data.stats.issues], ["Stars", data.stats.stars], ["Repos", data.stats.repos]];
-  const towers = items.map(([lbl, val], idx) => {
-    const x = 36 + idx * 72, h = Math.max(1, Math.min(8, Math.round(Math.log10(Math.max(1, val) + 1) * 5)));
-    let blocks = "";
-    for (let b = 0; b < h; b++) blocks += `<rect x="${x+10}" y="${185-b*14}" width="24" height="10" rx="2" fill="${p.accent}" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.25s" begin="${(idx*0.1+b*0.05).toFixed(2)}s" fill="freeze"/></rect>`;
-    return `${blocks}<text x="${x+22}" y="${185-h*14-6}" text-anchor="middle" fill="${p.text}" font-family="ui-monospace,monospace" font-size="11" font-weight="700">${val}</text><text x="${x+22}" y="212" text-anchor="middle" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="10">${lbl}</text>`;
+  const items = [
+    ["Commits", data.stats.commits],
+    ["PRs", data.stats.prs],
+    ["Stars", data.stats.stars],
+    ["Repos", data.stats.repos]
+  ];
+  const bars = items.map(([lbl, val], idx) => {
+    const y = 52 + idx * 38;
+    const w = Math.max(24, Math.min(220, Math.round(Math.log10(Math.max(1, val) + 1) * 115)));
+    return `<text x="22" y="${y+14}" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="12">${lbl}</text>
+      <rect x="96" y="${y}" width="230" height="20" rx="5" fill="${p.panel2}"/>
+      <rect x="96" y="${y}" width="${w}" height="20" rx="5" fill="${idx % 2 === 0 ? p.gold : p.cyan}"/>
+      <text x="386" y="${y+15}" text-anchor="end" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13" font-weight="700">${val}</text>`;
   }).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 235" width="100%"><rect width="410" height="235" rx="12" fill="${p.bg}" stroke="${p.border}"/><text x="20" y="30" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13" font-weight="700">Stats (log towers)</text>${towers}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 215" width="100%">
+  <rect width="410" height="215" rx="14" fill="${p.bg}" stroke="${p.border}"/>
+  <text x="22" y="32" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13.5" font-weight="700">GitHub Telemetry</text>
+  ${bars}
+</svg>`;
 }
 
 function buildLanguages(mode) {
-  const p = pal(mode), langs = data.languages.slice(0, 4), cells = [];
-  for (const l of langs) for (let i = 0; i < l.pct; i++) if (cells.length < 100) cells.push(l);
-  while (cells.length < 100) cells.push({ name: "Other", pct: 0, color: p.sq0 });
-  const grid = cells.map((c, i) => `<rect x="${24+(i%10)*17}" y="${48+Math.floor(i/10)*17}" width="13" height="13" rx="2" fill="${c.color}" opacity="0.15"><animate attributeName="opacity" from="0.15" to="1" dur="0.2s" begin="${(i*0.015).toFixed(2)}s" fill="freeze"/></rect>`).join("");
-  const leg = langs.map((l, i) => `<rect x="215" y="${46+i*34}" width="12" height="12" rx="2" fill="${l.color}"/><text x="235" y="${56+i*34}" fill="${p.text}" font-family="ui-monospace,monospace" font-size="12">${esc(l.name)} (${l.pct}%)</text>`).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 235" width="100%"><rect width="410" height="235" rx="12" fill="${p.bg}" stroke="${p.border}"/><text x="20" y="30" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13" font-weight="700">Languages (100 squares)</text>${grid}${leg}</svg>`;
+  const p = pal(mode);
+  const langs = data.languages.slice(0, 4);
+  let offset = 22;
+  const totalW = 366;
+  const segs = langs.map((l) => {
+    const w = Math.max(8, Math.round((l.pct / 100) * totalW));
+    const rect = `<rect x="${offset}" y="52" width="${w}" height="16" rx="3" fill="${l.color}"/>`;
+    offset += w + 2;
+    return rect;
+  }).join("");
+  const rows = langs.map((l, i) => {
+    const y = 96 + i * 28;
+    return `<circle cx="28" cy="${y-4}" r="5" fill="${l.color}"/>
+      <text x="44" y="${y}" fill="${p.text}" font-family="ui-monospace,monospace" font-size="12.5">${esc(l.name)}</text>
+      <text x="386" y="${y}" text-anchor="end" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700">${l.pct}%</text>`;
+  }).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 215" width="100%">
+  <rect width="410" height="215" rx="14" fill="${p.bg}" stroke="${p.border}"/>
+  <text x="22" y="32" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13.5" font-weight="700">Language Distribution</text>
+  ${segs}${rows}
+</svg>`;
 }
 
 function buildStreak(mode) {
-  const p = pal(mode), days = data.streak.days.slice(-364);
-  let sq = "";
-  for (let i = 0; i < Math.min(days.length, 364); i++) {
+  const p = pal(mode);
+  const days = data.streak.days.slice(-182);
+  let cells = "";
+  for (let i = 0; i < days.length; i++) {
     const col = Math.floor(i / 7), row = i % 7, lv = days[i].level ?? 0;
-    const base = [p.sq0, p.sq1, p.sq2, p.sq3, p.sq4][lv] || p.sq0;
-    const hi = days[i].count > 0 && i >= days.length - Math.min(days.length, data.streak.longestStreak);
-    sq += `<rect x="${22+col*10}" y="${48+row*10}" width="7" height="7" rx="1.5" fill="${hi ? p.accent : base}" opacity="0.2"><animate attributeName="opacity" from="0.2" to="1" dur="0.25s" begin="${(i*0.004).toFixed(2)}s" fill="freeze"/></rect>`;
+    const fill = [p.sq0, p.sq1, p.sq2, p.sq3, p.sq4][lv] || p.sq0;
+    cells += `<rect x="${24+col*19}" y="${50+row*19}" width="14" height="14" rx="3" fill="${fill}"/>`;
   }
-  const badge = data.isSample ? `<rect x="705" y="14" width="92" height="22" rx="4" fill="${p.panel}" stroke="${p.border}"/><text x="751" y="29" text-anchor="middle" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">Sample data</text>` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="100%"><rect width="820" height="220" rx="12" fill="${p.bg}" stroke="${p.border}"/><text x="22" y="30" fill="${p.text}" font-family="ui-monospace,monospace" font-size="14" font-weight="700">Contribution Streak</text>${badge}${sq}<line x1="570" y1="48" x2="570" y2="188" stroke="${p.border}"/><text x="588" y="68" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">Total Contributions</text><text x="588" y="86" fill="${p.text}" font-family="ui-monospace,monospace" font-size="15" font-weight="700">${data.streak.totalContributions}</text><text x="588" y="114" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">Current Streak</text><text x="588" y="132" fill="${p.accent}" font-family="ui-monospace,monospace" font-size="15" font-weight="700">${data.streak.currentStreak} days</text><text x="588" y="160" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">Longest (${esc(data.streak.longestStart)} → ${esc(data.streak.longestEnd)})</text><text x="588" y="178" fill="${p.text}" font-family="ui-monospace,monospace" font-size="15" font-weight="700">${data.streak.longestStreak} days</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 205" width="100%">
+  <rect width="820" height="205" rx="14" fill="${p.bg}" stroke="${p.border}"/>
+  <text x="24" y="32" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13.5" font-weight="700">26-Week Contribution Matrix</text>
+  ${cells}
+  <line x1="540" y1="48" x2="540" y2="180" stroke="${p.border}"/>
+  <text x="562" y="70" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">TOTAL CONTRIBUTIONS</text>
+  <text x="562" y="92" fill="${p.text}" font-family="ui-monospace,monospace" font-size="18" font-weight="800">${data.streak.totalContributions}</text>
+  <text x="562" y="122" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">CURRENT STREAK</text>
+  <text x="562" y="144" fill="${p.gold}" font-family="ui-monospace,monospace" font-size="18" font-weight="800">${data.streak.currentStreak} days</text>
+  <text x="562" y="172" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">LONGEST: ${data.streak.longestStreak} days</text>
+</svg>`;
 }
 
-function buildProjects(mode) {
+function buildProjectCard(pr, mode) {
   const p = pal(mode);
-  const cards = config.projects.slice(0, 4).map((pr, i) => {
-    const x = 20 + (i % 2) * 396, y = 52 + Math.floor(i / 2) * 112;
-    return `<a href="${esc(pr.url)}" target="_blank"><rect x="${x}" y="${y}" width="384" height="98" rx="10" fill="${p.panel}" stroke="${p.border}"/><circle cx="${x+20}" cy="${y+24}" r="5" fill="${esc(pr.color || p.accent)}"/><text x="${x+34}" y="${y+28}" fill="${p.text}" font-family="ui-monospace,monospace" font-size="14" font-weight="700">${esc(pr.name)}</text><text x="${x+368}" y="${y+28}" text-anchor="end" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">${esc(pr.language)}</text><text x="${x+16}" y="${y+52}" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">${esc(pr.description.slice(0, 50))}</text><text x="${x+16}" y="${y+78}" fill="${p.accent}" font-family="ui-monospace,monospace" font-size="11">${esc((pr.tags||[]).slice(0,3).map(t=>"#"+t).join(" "))}</text></a>`;
-  }).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 286" width="100%"><rect width="820" height="286" rx="12" fill="${p.bg}" stroke="${p.border}"/><text x="20" y="32" fill="${p.text}" font-family="ui-monospace,monospace" font-size="14" font-weight="700">Featured Builds</text>${cards}</svg>`;
+  const tags = (pr.tags || []).slice(0, 3).map((t) => `#${t}`).join("  ");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 132" width="100%">
+  <rect width="400" height="132" rx="12" fill="${p.panel}" stroke="${p.border}"/>
+  <rect x="0" y="18" width="4" height="96" rx="2" fill="${esc(pr.color || p.gold)}"/>
+  <text x="20" y="34" fill="${p.text}" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="800">${esc(pr.name)}</text>
+  <text x="380" y="33" text-anchor="end" fill="${p.gold}" font-family="ui-monospace,monospace" font-size="11" font-weight="700">LAUNCH ↗</text>
+  <text x="20" y="60" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11.5">${esc(pr.description.slice(0, 52))}</text>
+  <text x="20" y="78" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11.5">${esc(pr.description.slice(52, 104))}</text>
+  <text x="20" y="110" fill="${p.cyan}" font-family="ui-monospace,monospace" font-size="11" font-weight="600">${esc(tags)}</text>
+  <text x="380" y="110" text-anchor="end" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11">${esc(pr.language)}</text>
+</svg>`;
 }
 
-function buildLinks(mode) {
+function buildLinkCard(l, mode) {
   const p = pal(mode);
-  const btns = config.links.slice(0, 4).map((l, i) => {
-    const x = 20 + i * 198;
-    return `<a href="${esc(l.url)}" target="_blank"><rect x="${x}" y="18" width="186" height="44" rx="8" fill="${p.panel}" stroke="${p.border}"/><rect x="${x+12}" y="28" width="24" height="24" rx="5" fill="${p.accent}"/><text x="${x+24}" y="44" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="10" font-weight="700">${esc(l.code)}</text><text x="${x+46}" y="44" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13">${esc(l.label)}</text></a>`;
-  }).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 80" width="100%">${btns}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 54" width="100%">
+  <rect width="195" height="54" rx="10" fill="${p.panel}" stroke="${p.border}"/>
+  <rect x="12" y="13" width="28" height="28" rx="7" fill="${p.gold}"/>
+  <text x="26" y="31" text-anchor="middle" fill="#07080b" font-family="ui-monospace,monospace" font-size="11" font-weight="800">${esc(l.code)}</text>
+  <text x="50" y="32" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13" font-weight="700">${esc(l.label)} ↗</text>
+</svg>`;
 }
 
-function buildFooter(mode) {
+function buildShowcaseBanner(mode) {
   const p = pal(mode);
-  let bar = "";
-  for (let i = 0; i < 20; i++) bar += `<rect x="${225+i*14}" y="22" width="10" height="14" rx="2" fill="${p.accent}" opacity="0.15"><animate attributeName="opacity" from="0.15" to="1" dur="0.2s" begin="${(0.3+i*0.05).toFixed(2)}s" fill="freeze"/></rect>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 62" width="100%"><rect width="820" height="62" rx="12" fill="${p.bg}" stroke="${p.border}"/><text x="20" y="34" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13" font-weight="700">$ git push origin main</text>${bar}<text x="800" y="34" text-anchor="end" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="12">Everything up-to-date</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 68" width="100%">
+  <rect width="820" height="68" rx="12" fill="${p.panel2}" stroke="${p.gold}">
+    <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="24" y="30" fill="${p.gold}" font-family="ui-monospace,monospace" font-size="13" font-weight="800">⚡ INTERACTIVE SCROLLABLE PROJECT SHOWCASE &amp; LIVE DEMOS</text>
+  <text x="24" y="50" fill="${p.muted}" font-family="ui-monospace,monospace" font-size="11.5">Explore full animated cards, architecture breakdowns, and live deployments →</text>
+  <text x="796" y="40" text-anchor="end" fill="${p.text}" font-family="ui-monospace,monospace" font-size="13" font-weight="800">OPEN ↗</text>
+</svg>`;
 }
+
+const projects = config.projects.slice(0, 4);
+const links = config.links.slice(0, 4);
 
 for (const mode of ["dark", "light"]) {
   await fs.writeFile(path.join(svgDir, `header-${mode}.svg`), buildHeader(mode));
@@ -175,22 +239,117 @@ for (const mode of ["dark", "light"]) {
   await fs.writeFile(path.join(svgDir, `stats-${mode}.svg`), buildStats(mode));
   await fs.writeFile(path.join(svgDir, `languages-${mode}.svg`), buildLanguages(mode));
   await fs.writeFile(path.join(svgDir, `streak-${mode}.svg`), buildStreak(mode));
-  await fs.writeFile(path.join(svgDir, `projects-${mode}.svg`), buildProjects(mode));
-  await fs.writeFile(path.join(svgDir, `links-${mode}.svg`), buildLinks(mode));
-  await fs.writeFile(path.join(svgDir, `footer-${mode}.svg`), buildFooter(mode));
+  await fs.writeFile(path.join(svgDir, `banner-${mode}.svg`), buildShowcaseBanner(mode));
+  for (let i = 0; i < projects.length; i++) {
+    await fs.writeFile(path.join(svgDir, `project-${i}-${mode}.svg`), buildProjectCard(projects[i], mode));
+  }
+  for (let i = 0; i < links.length; i++) {
+    await fs.writeFile(path.join(svgDir, `link-${i}-${mode}.svg`), buildLinkCard(links[i], mode));
+  }
 }
 
+const pic = (name, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/svg/${name}-dark.svg"><img alt="${esc(alt)}" src="./profile/svg/${name}-light.svg"></picture>`;
+
+const projectRows = [0, 2].map((start) => {
+  const cols = [start, start + 1].filter((idx) => projects[idx]).map((idx) => {
+    const pr = projects[idx];
+    return `<td width="50%" align="center"><a href="${esc(pr.url)}">${pic(`project-${idx}`, pr.name)}</a></td>`;
+  }).join("");
+  return `<tr>${cols}</tr>`;
+}).join("\n");
+
+const linkCols = links.map((l, idx) => `<td width="25%" align="center"><a href="${esc(l.url)}">${pic(`link-${idx}`, l.label)}</a></td>`).join("");
+
 const readme = `<div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/svg/header-dark.svg"><img alt="Header" src="./profile/svg/header-light.svg"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/svg/about-dark.svg"><img alt="About" src="./profile/svg/about-light.svg"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/svg/stack-dark.svg"><img alt="Stack" src="./profile/svg/stack-light.svg"></picture>
-<table><tr><td width="50%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/svg/stats-dark.svg"><img alt="Stats" src="./profile/svg/stats-light.svg"></picture></td><td width="50%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/svg/languages-dark.svg"><img alt="Languages" src="./profile/svg/languages-light.svg"></picture></td></tr></table>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/svg/streak-dark.svg"><img alt="Streak" src="./profile/svg/streak-light.svg"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/svg/projects-dark.svg"><img alt="Projects" src="./profile/svg/projects-light.svg"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/svg/links-dark.svg"><img alt="Links" src="./profile/svg/links-light.svg"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/svg/footer-dark.svg"><img alt="Footer" src="./profile/svg/footer-light.svg"></picture>
+<a href="${showcaseUrl}">${pic("header", "Boya Yashwanth Kumar")}</a>
+${pic("about", "About")}
+${pic("stack", "Tech Stack")}
+<table><tr><td width="50%" align="center">${pic("stats", "Stats")}</td><td width="50%" align="center">${pic("languages", "Languages")}</td></tr></table>
+${pic("streak", "Contribution Streak")}
+<a href="${showcaseUrl}">${pic("banner", "Interactive Project Showcase")}</a>
+<table>
+${projectRows}
+</table>
+<table><tr>${linkCols}</tr></table>
 </div>
 `;
 
 await fs.writeFile(path.join(rootDir, "README.md"), readme);
-console.log("Built dark & light SVGs + README.md for Boya Yashwanth Kumar");
+
+const htmlCards = config.projects.map((pr, idx) => `
+  <article class="card reveal" style="--delay:${idx * 90}ms">
+    <div class="card-top">
+      <span class="lang-badge">${esc(pr.language)}</span>
+      <span class="idx">0${idx + 1}</span>
+    </div>
+    <h3>${esc(pr.name)}</h3>
+    <p>${esc(pr.description)}</p>
+    <div class="tags">${(pr.tags || []).map((t) => `<span>#${esc(t)}</span>`).join("")}</div>
+    <a class="btn" href="${esc(pr.url)}" target="_blank" rel="noopener">Launch Live Build ↗</a>
+  </article>`).join("");
+
+const htmlLinks = config.links.map((l) => `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener"><strong>${esc(l.code)}</strong> ${esc(l.label)} ↗</a>`).join("");
+
+const indexHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>${esc(config.fullName)} — AI Builder & Security Researcher</title>
+<style>
+  :root { --bg:#07080b; --panel:#0e1117; --border:#1f2737; --text:#f8fafc; --muted:#94a3b8; --gold:#f59e0b; --cyan:#38bdf8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:radial-gradient(circle at 15% 10%, #171207 0%, var(--bg) 45%); color:var(--text); font-family:system-ui,-apple-system,sans-serif; line-height:1.6; overflow-x:hidden; }
+  .wrap { max-width:1040px; margin:0 auto; padding:48px 20px 80px; }
+  .hero { border:1px solid var(--border); background:linear-gradient(145deg,#0f131b,#090b10); border-radius:20px; padding:36px; position:relative; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.55); }
+  .status { display:inline-flex; align-items:center; gap:8px; font:700 12px ui-monospace,monospace; color:var(--gold); background:#17130a; border:1px solid #452c07; padding:6px 12px; border-radius:999px; margin-bottom:18px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 12px #22c55e; animation:pulse 1.8s infinite; }
+  h1 { font-size:clamp(2rem,4.5vw,3.2rem); letter-spacing:-0.02em; margin-bottom:10px; }
+  .sub { color:var(--gold); font:600 15px ui-monospace,monospace; margin-bottom:14px; }
+  .bio { color:var(--muted); max-width:720px; font-size:15.5px; margin-bottom:24px; }
+  .pills { display:flex; flex-wrap:wrap; gap:10px; }
+  .pill { text-decoration:none; color:var(--text); background:#121722; border:1px solid var(--border); padding:9px 15px; border-radius:10px; font:600 13px ui-monospace,monospace; transition:.25s transform,.25s border-color; }
+  .pill strong { color:var(--gold); margin-right:6px; }
+  .pill:hover { transform:translateY(-2px); border-color:var(--gold); }
+  .sec-title { margin:54px 0 22px; display:flex; justify-content:space-between; align-items:end; }
+  .sec-title h2 { font-size:22px; }
+  .sec-title span { font:600 12px ui-monospace,monospace; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; opacity:0; transform:translateY(26px); transition:opacity .65s ease var(--delay), transform .65s ease var(--delay), border-color .25s; }
+  .card.in { opacity:1; transform:translateY(0); }
+  .card:hover { border-color:var(--gold); transform:translateY(-4px); }
+  .card-top { display:flex; justify-content:space-between; align-items:center; font:700 11px ui-monospace,monospace; }
+  .lang-badge { color:var(--cyan); background:#0b1a26; padding:4px 9px; border-radius:6px; }
+  .idx { color:var(--muted); }
+  .card h3 { font-size:20px; }
+  .card p { color:var(--muted); font-size:14px; flex:1; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; font:600 11px ui-monospace,monospace; color:var(--gold); }
+  .btn { margin-top:6px; text-align:center; text-decoration:none; background:linear-gradient(90deg,#d97706,#f59e0b); color:#07080b; font:800 13px ui-monospace,monospace; padding:11px 14px; border-radius:10px; transition:filter .2s; }
+  .btn:hover { filter:brightness(1.1); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="status"><span class="dot"></span> SHIPPING FROM KALI LINUX · CORE i3 / 4GB RAM</div>
+    <h1>${esc(config.fullName)}</h1>
+    <div class="sub">${esc(config.role)}</div>
+    <p class="bio">ZPHS alumnus proving execution beats hardware specs—building offline-first AI systems, safety copilots, deterministic business workflows, and security tools.</p>
+    <div class="pills">${htmlLinks}</div>
+  </section>
+  <div class="sec-title"><h2>Featured Deployments</h2><span>SCROLL TO EXPLORE</span></div>
+  <section class="grid">${htmlCards}</section>
+</main>
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".card").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>`;
+
+await fs.writeFile(path.join(docsDir, "index.html"), indexHtml);
+console.log("Built obsidian-gold SVGs, clickable README.md, and scrollable docs/index.html");
