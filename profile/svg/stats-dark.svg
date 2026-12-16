@@ -3,8 +3,8 @@
   <text x="22" y="32" fill="#f8fafc" font-family="ui-monospace,monospace" font-size="13.5" font-weight="700">GitHub Telemetry</text>
   <text x="22" y="66" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">Commits</text>
       <rect x="96" y="52" width="230" height="20" rx="5" fill="#141923"/>
-      <rect x="96" y="52" width="194" height="20" rx="5" fill="#f59e0b"/>
-      <text x="386" y="67" text-anchor="end" fill="#f8fafc" font-family="ui-monospace,monospace" font-size="13" font-weight="700">48</text><text x="22" y="104" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">PRs</text>
+      <rect x="96" y="52" width="195" height="20" rx="5" fill="#f59e0b"/>
+      <text x="386" y="67" text-anchor="end" fill="#f8fafc" font-family="ui-monospace,monospace" font-size="13" font-weight="700">49</text><text x="22" y="104" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">PRs</text>
       <rect x="96" y="90" width="230" height="20" rx="5" fill="#141923"/>
       <rect x="96" y="90" width="35" height="20" rx="5" fill="#38bdf8"/>
       <text x="386" y="105" text-anchor="end" fill="#f8fafc" font-family="ui-monospace,monospace" font-size="13" font-weight="700">0</text><text x="22" y="142" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">Stars</text>
