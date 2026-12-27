@@ -1,0 +1,32 @@
+name: Profile Summary Cards
+
+# Draws the stats cards inside this repo (profile-summary-card-output/) and
+# commits them back, so the README never depends on a shared public API.
+on:
+  schedule:
+    - cron: "0 3 * * *"        # daily, 03:00 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-profile-summary-cards
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          # built-in token is enough; no personal token or Vercel needed
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          BRANCH_NAME: main
+          TIME_ZONE: Asia/Kolkata
+          NAME: Boya Yashwanth Kumar
+          THEME: tokyonight
+          AUTO_PUSH: true
