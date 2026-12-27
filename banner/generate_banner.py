@@ -338,22 +338,8 @@ def build(theme_name, dots, intro_labels, band_labels, bands, travellers):
     a("<defs>")
     a(f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
       f'<stop offset="0" stop-color="{t["bg1"]}"/><stop offset="1" stop-color="{t["bg2"]}"/></linearGradient>')
-    a(f'<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">'
-      f'<circle cx="2" cy="2" r="1.2" fill="{t["grid"]}"/></pattern>')
     a("</defs>")
     a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/>')
-    a(f'<rect width="{W}" height="{H}" fill="url(#grid)"/>')
-
-    # floating particles
-    for i, (px, py, r, dur) in enumerate([(120, 90, 3.5, 9), (1050, 120, 4.5, 11),
-                                          (980, 520, 3, 8), (200, 540, 4, 10),
-                                          (620, 70, 2.5, 7), (560, 560, 3.2, 9),
-                                          (1120, 300, 2.8, 8), (60, 320, 3, 9)]):
-        dy = 10 + (i % 3) * 6
-        a(f'<circle cx="{px}" cy="{py}" r="{r}" fill="{t["cyan"]}" opacity="0.35">'
-          f'<animate attributeName="cy" values="{py};{py - dy};{py}" dur="{dur}s" repeatCount="indefinite"/>'
-          f'<animate attributeName="opacity" values="0.15;0.5;0.15" dur="{dur}s" repeatCount="indefinite"/>'
-          f"</circle>")
 
     # terminal window
     a(f'<rect x="20" y="20" width="1140" height="570" rx="16" fill="{t["panel"]}" '

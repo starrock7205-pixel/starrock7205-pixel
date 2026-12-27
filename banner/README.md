@@ -24,7 +24,7 @@ photo.png ──▶ portrait.py ──▶ portrait_dark.npy ──┐
 | `mask.npy` | subject mask at grid resolution |
 | `generate_banner.py` | builds both SVGs: chrome, `SYSTEM.INFO`, intro fade, drift bands, travellers |
 | `validate_banner.py` | re-derives the dot grid from the emitted SVG and diffs it against the `.npy` |
-| `preview.png` | static frame of both themes (dark above, light below) |
+| `preview.png` | the four loop states in both themes, rendered from the shipped SVGs |
 
 Rebuild everything:
 
@@ -57,10 +57,20 @@ groups, then the loop takes over:
   perfectly even fade-in but doubles the file; whole-run labels are tiny but
   visibly blotchy. `CHUNK = 4` keeps evenness under 0.1 (target from the
   master prompt) at half the bytes.
-- **Ordered dither only for light mode.** Floyd–Steinberg dots are noise, so its
-  runs are short and the file balloons once the portrait is dense. The 45°
-  rotated screen was tried and rejected — it posterises mid-tones and the face
-  loses its shading.
+- **Floyd–Steinberg in both themes.** An ordered (Bayer) screen was tried for
+  the light theme — its dots clump into long runs, so the file got smaller — and
+  dropped: it is chunky and loses facial detail, which is exactly what the master
+  prompt lists under "approaches that already failed". File size is the lesser
+  evil; both banners are ~640 KB anyway.
+- **Dark mode gets a midtone lift** (`gamma 0.72` before dithering). At neutral
+  tone this photo's black shirt drops the portrait to ~11.8k dots and the face
+  reads sparse next to the prompt's "full density (~17k dots)"; the lift lands at
+  ~14.6k with the shoulders readable, without the skull-like look of a hard
+  contrast boost.
+- **No background lattice or floating particles.** An early build decorated the
+  empty panel areas with a dot pattern and drifting cyan dots; the spec asks for a
+  terminal window with chrome only ("no grid lines, scanlines, glitch bars"), so
+  both are gone.
 - **Marks are drawn thin and large.** Thick polygons plus a slash collapsed into
   an "X" at dot resolution, so `</>` is three separate columns and the atom uses
   thin orbit outlines. Travellers are sampled on a jittered lattice, not

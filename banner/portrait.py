@@ -3,7 +3,7 @@
 Portrait pipeline for the GitHub profile banner (Master Prompt, Phase 1).
 
 photo.png -> crop head+shoulders -> 300x340 grid -> autocontrast + 1.3x
-contrast + unsharp mask -> 1-bit dither: Floyd-Steinberg (dark mode) / ordered halftone (light mode).
+contrast + unsharp mask -> 1-bit Floyd-Steinberg dither (serpentine) for both themes.
 
 Outputs (source of truth, kept in git):
   banner/portrait_dark.npy   bool[340,300]  dots ON = lit subject (bg segmented out)
@@ -82,39 +82,6 @@ def floyd_steinberg(gray, serpentine=True):
     return out
 
 
-def bayer_matrix(n=8):
-    """Recursive Bayer threshold matrix, values 0..n*n-1."""
-    m = np.array([[0, 2], [3, 1]], dtype=np.int64)
-    while m.shape[0] < n:
-        m = np.block([[4 * m, 4 * m + 2], [4 * m + 3, 4 * m + 1]])
-    return m
-
-
-BAYER = bayer_matrix(8) / 64.0
-
-
-def ordered_dither(gray, rotate=False, gamma=1.0):
-    """1-bit ordered (Bayer 8x8) dither. Looks like a halftone screen rather
-    than noise, and — crucially for the SVG — its dots clump into long runs, so
-    the light banner stays ~10x smaller than a Floyd-Steinberg equivalent.
-
-    rotate=True samples the screen on the 45-degree lattice (u=x+y, v=x-y).
-    It was tried for de-moire and rejected: at this 1.3 px pitch the diagonal
-    lattice posterises mid-tones and the face loses its shading. The moire seen
-    in the first light builds came from the SVG side (rows shorter than the dot
-    pitch left hairlines between them), not from the screen — see PH in
-    generate_banner.py. gamma > 1 pushes the darkest areas to solid.
-    """
-    h, w = gray.shape
-    y = np.arange(h)[:, None]
-    x = np.arange(w)[None, :]
-    if rotate:
-        tile = BAYER[(x + y) % 8, (x - y) % 8]
-    else:
-        tile = BAYER[y % 8, x % 8]
-    return (gray / 255.0) ** gamma > tile
-
-
 def render_preview(dots, path, scale=3, fg=(167, 139, 250), bg=(10, 16, 31)):
     h, w = dots.shape
     img = np.zeros((h * scale, w * scale, 3), dtype=np.uint8)
@@ -141,13 +108,16 @@ def main():
     mask = np.asarray(Image.fromarray((mask_full[box[1]:box[3], box[0]:box[2]] * 255).astype(np.uint8))
                       .resize((GRID_W, GRID_H), Image.NEAREST)) > 127
 
-    # dark mode: dots draw the lit subject, background segmented out
-    dark_density = lum * mask
+    # dark mode: dots draw the lit subject, background segmented out.
+    # The lift (gamma < 1) raises midtones so the portrait lands near the ~17k
+    # dots the master prompt calls full density; the raw photo's black shirt
+    # otherwise drops the count to ~11.8k and the face reads sparse.
+    dark_density = (255.0 * (lum / 255.0) ** 0.72) * mask
     dark = floyd_steinberg(dark_density)
     dark &= mask  # hard-clear error-diffusion bleed at the mask edge
 
     # light mode: keep background, dots draw the dark parts
-    light = ordered_dither(255.0 - lum)
+    light = floyd_steinberg(255.0 - lum)
 
     np.save("banner/portrait_dark.npy", dark)
     np.save("banner/portrait_light.npy", light)
