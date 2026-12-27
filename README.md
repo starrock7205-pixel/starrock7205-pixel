@@ -2,9 +2,9 @@
 
 <!-- ============ ANIMATED BANNER (dark / light auto-switch) ============ -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/light.svg">
-  <img alt="Boya Yashwanth Kumar — AI Builder" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/light.svg?v=2">
+  <img alt="Boya Yashwanth Kumar — AI Builder" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/light.svg?v=2">
 </picture>
 
 ### AI Builder · Solo Founder of Ustaad · Google Student Ambassador
