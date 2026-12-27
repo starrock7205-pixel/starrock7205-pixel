@@ -18,9 +18,13 @@ jobs:
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
+          # ONE file, theme-neutral. A light/dark pair is picked by
+          # prefers-color-scheme, which follows the OS, not GitHub's theme
+          # toggle — on a machine where those disagree the light file renders on
+          # the dark page and every empty cell is a white square (looks broken).
+          # Neutral empty cells (#30363d) read fine on white and on #0d1117.
           outputs: |
-            dist/github-snake.svg?palette=github-light&color_snake=0891B2&color_dots=#ebedf0,#a5b4fc,#818cf8,#6366f1,#0891B2
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=10B981&color_dots=#2d3343,#4b5563,#7C3AED,#A78BFA,#22D3EE
+            dist/github-snake.svg?palette=github-dark&color_snake=#10B981&color_dots=#30363d,#4B5563,#7C3AED,#A78BFA,#22D3EE
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
