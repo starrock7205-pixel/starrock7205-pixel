@@ -57,7 +57,10 @@ Building + Learning + Shipping **AI Security & Agents** — one commit at a time
      this repo — no public API to rate-limit, nothing to self-host. Refresh by
      hand any time: Actions -> Profile Summary Cards -> Run workflow. -->
 <div align="center">
-<img width="100%" src="https://streak-stats.demolab.com/?user=starrock7205-pixel&hide_border=true&background=0A101F&stroke=22D3EE&ring=A78BFA&fire=10B981&currStreakLabel=22D3EE&sideLabels=94A3B8&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=64748B&titleColor=22D3EE&card_width=1180" alt="Contribution streak" />
+<!-- streak card is drawn by .github/workflows/streak.yml (banner/streak_card.py).
+     The public streak-stats service renders "Failed to retrieve contributions"
+     when its shared API quota runs out, which is what used to show here. -->
+<img width="100%" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/streak.svg" alt="Contribution streak" />
 <br/><br/>
 <img width="49%" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/profile-summary-card-output/tokyonight/3-stats.svg" alt="GitHub stats" />
 <img width="49%" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="Most used languages" />
