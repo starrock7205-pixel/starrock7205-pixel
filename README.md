@@ -18,6 +18,19 @@ Building + Learning + Shipping **AI Security & Agents** — one commit at a time
 <a href="mailto:starrock7205@gmail.com"><img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/badge-email.svg" alt="Email" height="38" /></a>&nbsp;
 <a href="https://yashwanthkumar.surge.sh"><img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/badge-portfolio.svg" alt="Portfolio" height="38" /></a>
 
+
+<br/>
+
+<!-- STACK: local SVGs from banner/stack_strip.py, same palette as the banner -->
+<img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/stack-python.svg" alt="Python" height="28" />
+<img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/stack-javascript.svg" alt="JavaScript" height="28" />
+<img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/stack-django.svg" alt="Django" height="28" />
+<img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/stack-cloudflare-workers.svg" alt="Cloudflare Workers" height="28" />
+<img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/stack-mcp.svg" alt="MCP" height="28" />
+<img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/stack-sqlite.svg" alt="SQLite" height="28" />
+<img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/stack-git.svg" alt="Git" height="28" />
+<img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/stack-kali-linux.svg" alt="Kali Linux" height="28" />
+<img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/stack-gemini.svg" alt="Gemini" height="28" />
 </div>
 
 ### Selected work
