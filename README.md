@@ -11,52 +11,63 @@
 
 Building + Learning + Shipping **AI Security & Agents** — one commit at a time.
 
+<!-- ============ LINKS (drawn locally in assets/, no third-party badges) ============ -->
+<a href="https://www.linkedin.com/in/b-yashwanth-kumar-162264302"><img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/badge-linkedin.svg" alt="LinkedIn" height="38" /></a>&nbsp;
+<a href="https://x.com/finixrk4f"><img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/badge-x.svg" alt="X" height="38" /></a>&nbsp;
+<a href="https://www.instagram.com/yashwanth_kumar_az/"><img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/badge-instagram.svg" alt="Instagram" height="38" /></a>&nbsp;
+<a href="mailto:starrock7205@gmail.com"><img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/badge-email.svg" alt="Email" height="38" /></a>&nbsp;
+<a href="https://yashwanthkumar.surge.sh"><img src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/assets/badge-portfolio.svg" alt="Portfolio" height="38" /></a>
+
 </div>
 
-<!-- ============ STATS CARDS ============ -->
-<!--
-  Drawn by .github/workflows/profile-summary-cards.yml and committed to this
-  repo, so there is no public API to rate-limit and nothing to self-host.
-  The Action refreshes them daily (03:00 UTC); run it by hand any time from
-  Actions -> Profile Summary Cards -> Run workflow.
--->
+### Selected work
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/starrock7205-pixel/OBSIDIAN-O"><b>OBSIDIAN-O</b></a><br/>
+      <sub>Offline-first AI red-teaming &amp; MCP server security auditing — finds tool vulnerabilities, Unicode smuggling, multilingual safety gaps. Ships diff patches and PASS/BLOCK dossiers.</sub><br/>
+      <sub><code>Python</code> · AI security · MCP</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/starrock7205-pixel/ustaad-ai"><b>ustaad-ai</b></a><br/>
+      <sub>AI platform that gets plumbers, electricians and other skilled workers discovered, manages their customer requests, and grows their business.</sub><br/>
+      <sub><code>TypeScript</code> · AI · marketplace</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/starrock7205-pixel/dev-tutorial-cloud-run-ai-challenge"><b>Project Evolve</b></a><br/>
+      <sub>Offline-first Socratic AI mentor for rural Indian schools — replaces rote exams with a cognitive skill tree. Built for the Cloud Run AI challenge, Gemini Nano powered.</sub><br/>
+      <sub><code>Python</code> · Gemini · Cloud Run</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/starrock7205-pixel/snapdragon-offline-agent"><b>snapdragon-offline-agent</b></a><br/>
+      <sub>On-device AI copilot for Snapdragon NPUs. Parses study material, logs DAG execution stages, runs 100% offline.</sub><br/>
+      <sub><code>TypeScript</code> · on-device AI</sub>
+    </td>
+  </tr>
+</table>
+
+<div align="center"><sub><a href="https://github.com/starrock7205-pixel?tab=repositories">all repositories →</a></sub></div>
+
+### Activity
+
+<!-- Cards drawn by .github/workflows/profile-summary-cards.yml and committed to
+     this repo — no public API to rate-limit, nothing to self-host. Refresh by
+     hand any time: Actions -> Profile Summary Cards -> Run workflow. -->
 <div align="center">
-<img width="100%" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/profile-summary-card-output/tokyonight/0-profile-details.svg" alt="Profile details" />
-<br/>
-<img width="100%" src="https://streak-stats.demolab.com/?user=starrock7205-pixel&hide_border=true&background=0A101F&stroke=22D3EE&ring=A78BFA&fire=10B981&currStreakLabel=22D3EE&sideLabels=94A3B8&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=64748B&titleColor=22D3EE&card_width=1180" alt="GitHub streak" />
-<br/>
+<img width="100%" src="https://streak-stats.demolab.com/?user=starrock7205-pixel&hide_border=true&background=0A101F&stroke=22D3EE&ring=A78BFA&fire=10B981&currStreakLabel=22D3EE&sideLabels=94A3B8&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=64748B&titleColor=22D3EE&card_width=1180" alt="Contribution streak" />
+<br/><br/>
 <img width="49%" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/profile-summary-card-output/tokyonight/3-stats.svg" alt="GitHub stats" />
 <img width="49%" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="Most used languages" />
 </div>
 
-<!-- ============ CONTRIBUTION SNAKE ============ -->
-<div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/output/github-snake.svg" />
-  <img alt="Snake eating my contributions" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/output/github-snake.svg" />
-</picture>
-</div>
+### Contributions
 
-<!-- ============ SOCIAL BADGES ============ -->
 <div align="center">
-<a href="https://www.linkedin.com/in/b-yashwanth-kumar-162264302">
-  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-</a>
-&nbsp;&nbsp;
-<a href="https://www.instagram.com/yashwanth_kumar_az/">
-  <img src="https://img.shields.io/badge/Instagram-0A101F?style=for-the-badge&logo=instagram&logoColor=A78BFA&labelColor=0A101F" alt="Instagram" />
-</a>
-&nbsp;&nbsp;
-<a href="https://x.com/finixrk4f">
-  <img src="https://img.shields.io/badge/X-0A101F?style=for-the-badge&logo=x&logoColor=white&labelColor=0A101F" alt="X" />
-</a>
-&nbsp;&nbsp;
-<a href="mailto:starrock7205@gmail.com">
-  <img src="https://img.shields.io/badge/Email-0A101F?style=for-the-badge&logo=gmail&logoColor=10B981&labelColor=0A101F" alt="Email" />
-</a>
-&nbsp;&nbsp;
-<a href="https://yashwanthkumar.surge.sh">
-  <img src="https://img.shields.io/badge/Portfolio-0A101F?style=for-the-badge&logo=google-chrome&logoColor=22D3EE&labelColor=0A101F" alt="Portfolio" />
-</a>
+<!-- One theme-neutral snake file on purpose: a light/dark pair is chosen by the
+     OS colour scheme, not GitHub's theme toggle, and the pair mismatch painted
+     a wall of white cells on the dark page. -->
+<img width="100%" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/output/github-snake.svg" alt="Snake eating my contribution graph" />
 </div>
