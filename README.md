@@ -15,18 +15,18 @@ Building + Learning + Shipping **AI Security & Agents** — one commit at a time
 
 <!-- ============ STATS CARDS ============ -->
 <!--
-  NOTE: These cards use the public github-readme-stats instance, so they work right away.
-  If you ever see "API rate limit exceeded", self-host for free on Vercel (20 min):
-  1. Create a classic token at github.com/settings/tokens (repo scope, no expiration)
-  2. Fork github.com/anuraghazra/github-readme-stats
-  3. Import the fork on vercel.com, add env var PAT_1 = your token, deploy
-  4. Replace "github-readme-stats.vercel.app" below with your own URL
+  Drawn by .github/workflows/profile-summary-cards.yml and committed to this
+  repo, so there is no public API to rate-limit and nothing to self-host.
+  The Action refreshes them daily (03:00 UTC); run it by hand any time from
+  Actions -> Profile Summary Cards -> Run workflow.
 -->
 <div align="center">
+<img width="100%" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/profile-summary-card-output/tokyonight/0-profile-details.svg" alt="Profile details" />
+<br/>
 <img width="100%" src="https://streak-stats.demolab.com/?user=starrock7205-pixel&hide_border=true&background=0A101F&stroke=22D3EE&ring=A78BFA&fire=10B981&currStreakLabel=22D3EE&sideLabels=94A3B8&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=64748B&titleColor=22D3EE&card_width=1180" alt="GitHub streak" />
 <br/>
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=starrock7205-pixel&show_icons=true&count_private=true&include_all_commits=true&hide_rank=true&hide_border=true&title_color=22D3EE&icon_color=A78BFA&text_color=94A3B8&bg_color=0A101F&card_width=500" alt="GitHub stats" />
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=starrock7205-pixel&layout=compact&langs_count=8&hide_border=true&title_color=22D3EE&text_color=94A3B8&bg_color=0A101F&card_width=500" alt="Top languages" />
+<img width="49%" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/profile-summary-card-output/tokyonight/3-stats.svg" alt="GitHub stats" />
+<img width="49%" src="https://raw.githubusercontent.com/starrock7205-pixel/starrock7205-pixel/main/profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="Most used languages" />
 </div>
 
 <!-- ============ CONTRIBUTION SNAKE ============ -->
