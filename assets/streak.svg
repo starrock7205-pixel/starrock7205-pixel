@@ -9,7 +9,7 @@
 <text x="228" y="112" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="42" font-weight="bold" fill="#7CB8FF">3</text>
 <text x="264" y="112" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="12" fill="#8497B0">days</text>
 <text x="428" y="66" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="11" fill="#55677D" letter-spacing="1.6">CONTRIBUTIONS</text>
-<text x="428" y="112" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="42" font-weight="bold" fill="#4D9BFF">109</text>
+<text x="428" y="112" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="42" font-weight="bold" fill="#4D9BFF">112</text>
 <text x="516" y="112" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="12" fill="#8497B0">last 12 months</text>
 <rect x="640.0" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
 <rect x="649.8" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
@@ -46,23 +46,23 @@
 <rect x="954.0" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
 <rect x="963.8" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
 <rect x="973.6" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
-<rect x="983.4" y="117.1" width="7.6" height="8.9" rx="1.4" fill="#7CB8FF"/>
+<rect x="983.4" y="117.8" width="7.6" height="8.2" rx="1.4" fill="#7CB8FF"/>
 <rect x="993.2" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
 <rect x="1003.0" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
 <rect x="1012.8" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
-<rect x="1022.6" y="118.6" width="7.6" height="7.4" rx="1.4" fill="#7CB8FF"/>
-<rect x="1032.5" y="123.0" width="7.6" height="3.0" rx="1.4" fill="#7CB8FF"/>
+<rect x="1022.6" y="119.2" width="7.6" height="6.8" rx="1.4" fill="#7CB8FF"/>
+<rect x="1032.5" y="123.3" width="7.6" height="2.7" rx="1.4" fill="#7CB8FF"/>
 <rect x="1042.3" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
-<rect x="1052.1" y="121.5" width="7.6" height="4.5" rx="1.4" fill="#7CB8FF"/>
+<rect x="1052.1" y="121.9" width="7.6" height="4.1" rx="1.4" fill="#7CB8FF"/>
 <rect x="1061.9" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
-<rect x="1071.7" y="120.1" width="7.6" height="5.9" rx="1.4" fill="#7CB8FF"/>
-<rect x="1081.5" y="120.1" width="7.6" height="5.9" rx="1.4" fill="#7CB8FF"/>
-<rect x="1091.3" y="111.1" width="7.6" height="14.9" rx="1.4" fill="#7CB8FF"/>
+<rect x="1071.7" y="120.5" width="7.6" height="5.5" rx="1.4" fill="#7CB8FF"/>
+<rect x="1081.5" y="120.5" width="7.6" height="5.5" rx="1.4" fill="#7CB8FF"/>
+<rect x="1091.3" y="112.3" width="7.6" height="13.7" rx="1.4" fill="#7CB8FF"/>
 <rect x="1101.1" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#243043"/>
-<rect x="1110.9" y="108.2" width="7.6" height="17.8" rx="1.4" fill="#7CB8FF"/>
+<rect x="1110.9" y="109.6" width="7.6" height="16.4" rx="1.4" fill="#7CB8FF"/>
 <rect x="1120.8" y="124.0" width="7.6" height="2.0" rx="1.4" fill="#7CB8FF"/>
-<rect x="1130.6" y="91.8" width="7.6" height="34.2" rx="1.4" fill="#7CB8FF"/>
-<rect x="1140.4" y="121.5" width="7.6" height="4.5" rx="1.4" fill="#7CB8FF"/>
+<rect x="1130.6" y="94.5" width="7.6" height="31.5" rx="1.4" fill="#7CB8FF"/>
+<rect x="1140.4" y="121.9" width="7.6" height="4.1" rx="1.4" fill="#7CB8FF"/>
 <rect x="1150.2" y="74.0" width="7.6" height="52.0" rx="1.4" fill="#4D9BFF"/>
 <text x="640" y="142" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="10" fill="#55677D" letter-spacing="1.2">WEEKLY · LAST 12 MONTHS</text>
 </svg>
