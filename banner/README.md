@@ -26,6 +26,12 @@ photo.png ──▶ portrait.py ──▶ portrait_dark.npy ──┐
 | `validate_banner.py` | re-derives the dot grid from the emitted SVG and diffs it against the `.npy` |
 | `preview.png` | the four loop states in both themes, rendered from the shipped SVGs |
 
+Palette is gold on black (dark theme) and gold ink on cream (light theme):
+`#E9B949` / `#F2C45A` on `#0B0A07`, and `#8A6512` / `#A9741A` on `#FBF5E6`. The
+info panel leads with the name as a bold block, then plain label/value rows —
+the dotted leaders were dropped because at README scale they read as a smear of
+slashes and made the panel look busy.
+
 Rebuild everything:
 
 ```bash
