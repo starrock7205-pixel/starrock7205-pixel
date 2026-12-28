@@ -51,24 +51,30 @@ INFO_ROWS = [
 ]
 
 THEMES = {
-    # Black background, blue ink. Both halves share one surface colour
-    # (panel == panel2 == background) so the left and right sides read as the
-    # same material; structure comes from hairlines, not from a lighter panel.
+    # Blue ink on a black card. The portrait is lit by a ramp - cold highlight
+    # at the crown, deep navy at the shoulders - with a backlight behind the
+    # head so the gaps between dots glow. Texture is a 5% grain over the glass.
     "dark": dict(
-        bg1="#04070C", bg2="#060B14", panel="#05080E", panel2="#05080E",
-        border="#17233A", titlebar="#070B12",
+        bg1="#000000", bg2="#02060C", panel="#000000", panel2="#000000",
+        border="#1E2E46", titlebar="#05080E", edge="#0B1420",
         text="#DCE7F5", muted="#8497B0", faint="#55677D",
         cyan="#4D9BFF", accent="#4D9BFF", purple="#4D9BFF",
         red="#FF6B6B", leader="#2A3A52", grid="rgba(77,155,255,0.05)",
         portrait="#4D9BFF", traveller="#7CB8FF", ok="#22C55E",
+        ramp=("#B7EEFF", "#4D9BFF", "#1C4E90", "#0A2440"),
+        glow=("#4D9BFF", 0.24), vign=("#000000", 0.7),
+        fade=("#000000", 0.94), grain="#FFFFFF", grain_op="0.055",
     ),
     "light": dict(
-        bg1="#F8FAFE", bg2="#F2F6FD", panel="#FFFFFF", panel2="#FFFFFF",
-        border="#D3DEEF", titlebar="#F4F7FD",
+        bg1="#FFFFFF", bg2="#F4F9FF", panel="#FFFFFF", panel2="#FFFFFF",
+        border="#D6E1F0", titlebar="#F4F8FE", edge="#EDF3FB",
         text="#0B1524", muted="#5A6B85", faint="#8CA0B8",
         cyan="#1D4ED8", accent="#1D4ED8", purple="#1D4ED8",
         red="#DC2626", leader="#C3D2E6", grid="rgba(29,78,216,0.05)",
         portrait="#1D4ED8", traveller="#2563EB", ok="#15803D",
+        ramp=("#5FB6FF", "#1D4ED8", "#123A8F", "#0B2260"),
+        glow=("#1D4ED8", 0.10), vign=("#FFFFFF", 0.9),
+        fade=("#FFFFFF", 0.97), grain="#0B1524", grain_op="0.045",
     ),
 }
 
@@ -330,12 +336,51 @@ def build(theme_name, dots, intro_labels, band_labels, bands, travellers):
     a("<defs>")
     a(f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
       f'<stop offset="0" stop-color="{t["bg1"]}"/><stop offset="1" stop-color="{t["bg2"]}"/></linearGradient>')
+
+    # portrait light ramp, drawn in the portrait's own tenths-of-a-pixel space
+    ymax = GRID_H * PITCH * 10
+    r0, r1, r2, r3 = t["ramp"]
+    a(f'<linearGradient id="ramp" gradientUnits="userSpaceOnUse" '
+      f'x1="0" y1="0" x2="0" y2="{ymax:.0f}">'
+      f'<stop offset="0" stop-color="{r0}"/><stop offset="0.34" stop-color="{r1}"/>'
+      f'<stop offset="0.62" stop-color="{r2}"/><stop offset="1" stop-color="{r3}"/></linearGradient>')
+
+    # backlight behind the head: shows through the gaps between dots.
+    # Transparent stops reuse the same hue - interpolating to black at zero
+    # alpha is what produced a grey halo on the light theme.
+    gc, go = t["glow"]
+    a('<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">'
+      f'<stop offset="0" stop-color="{gc}" stop-opacity="{go}"/>'
+      f'<stop offset="0.5" stop-color="{gc}" stop-opacity="{go * 0.4:.3f}"/>'
+      f'<stop offset="1" stop-color="{gc}" stop-opacity="0"/></radialGradient>')
+
+    # corner vignette + shoulder fade: darkens the frame edges so the dots sit
+    # in space instead of floating on a flat fill
+    vc, vo = t["vign"]
+    fc, fo = t["fade"]
+    a('<radialGradient id="vign" cx="0.5" cy="0.44" r="0.78">'
+      f'<stop offset="0.42" stop-color="{vc}" stop-opacity="0"/>'
+      f'<stop offset="1" stop-color="{vc}" stop-opacity="{vo}"/></radialGradient>')
+    a(f'<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">'
+      f'<stop offset="0" stop-color="{fc}" stop-opacity="0"/>'
+      f'<stop offset="0.6" stop-color="{fc}" stop-opacity="0"/>'
+      f'<stop offset="1" stop-color="{fc}" stop-opacity="{fo}"/></linearGradient>')
+
+    # film grain: one 6px tile, repeated - cheap and it kills the plastic look
+    a(f'<pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">'
+      f'<circle cx="1" cy="1.5" r="0.45" fill="{t["grain"]}" opacity="{t["grain_op"]}"/>'
+      f'<circle cx="4" cy="4.2" r="0.35" fill="{t["grain"]}" opacity="{float(t["grain_op"]) * 0.7:.3f}"/>'
+      f'<circle cx="5.4" cy="0.9" r="0.28" fill="{t["grain"]}" opacity="{float(t["grain_op"]) * 0.5:.3f}"/>'
+      '</pattern>')
     a("</defs>")
     a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/>')
 
     # terminal window
     a(f'<rect x="20" y="20" width="1140" height="570" rx="16" fill="{t["panel"]}" '
-      f'stroke="{t["border"]}" stroke-width="1.5"/>')
+      f'stroke="{t["border"]}" stroke-width="2"/>')
+    # inner hairline: makes the frame read as thick glass rather than a line
+    a(f'<rect x="24.5" y="24.5" width="1131" height="561" rx="12" fill="none" '
+      f'stroke="{t["edge"]}" stroke-width="1"/>')
     a(f'<path d="M20 36 a16 16 0 0 1 16 -16 h1108 a16 16 0 0 1 16 16 v10 h-1140 z" fill="{t["titlebar"]}"/>')
     a(f'<line x1="20" y1="66" x2="1160" y2="66" stroke="{t["border"]}" stroke-width="1"/>')
     for cx, col in [(48, "#FF5F57"), (70, "#FEBC2E"), (92, "#28C840")]:
@@ -359,9 +404,13 @@ def build(theme_name, dots, intro_labels, band_labels, bands, travellers):
     a(f'<rect x="{OX - 6}" y="{OY - 6}" width="{GRID_W * PITCH + 12}" height="{GRID_H * PITCH + 12}" '
       f'rx="8" fill="none" stroke="{t["border"]}" stroke-width="1"/>')
 
+    # backlight sits under the dots, so the air between them glows
+    a(f'<ellipse cx="254" cy="250" rx="150" ry="165" fill="url(#glow)"/>')
+
     # portrait dot layers live in a tenths-of-a-pixel space (see grouped_paths)
+    # stroke="url(#ramp)" gives the portrait depth: bright crown, navy shoulders
     a(f'<g transform="translate({OX},{OY}) scale(0.1)" fill="none" '
-      f'stroke="{t["portrait"]}" stroke-width="{PH * 10:.1f}" stroke-linecap="butt" '
+      f'stroke="url(#ramp)" stroke-width="{PH * 10:.1f}" stroke-linecap="butt" '
       f'shape-rendering="crispEdges">')
 
     # intro layer: 60 interleaved random groups, fade in once, out at handoff
@@ -386,6 +435,10 @@ def build(theme_name, dots, intro_labels, band_labels, bands, travellers):
           f'keyTimes="{kt}" dur="{LOOP}s" begin="{INTRO_END}s" repeatCount="indefinite"/>'
           f"</path>")
     a("</g>")
+
+    # vignette and shoulder fade: depth over the dots, clipped to the frame
+    a(f'<rect x="50" y="92" width="408" height="472" rx="8" fill="url(#vign)"/>')
+    a(f'<rect x="50" y="92" width="408" height="472" rx="8" fill="url(#fade)"/>')
 
     # travellers: morph logo1 -> logo2 -> logo3 -> logo1
     tkt = "0;0.3028;0.4437;0.5352;0.6761;0.7676;0.9085;1"
@@ -448,6 +501,8 @@ def build(theme_name, dots, intro_labels, band_labels, bands, travellers):
       f'<circle cx="{rx + 5}" cy="{pill_y + 15}" r="4" fill="{t["ok"]}"/>'
       f'<text x="{rx + 18}" y="{pill_y + 20}" font-family="{FONT}" font-size="12" '
       f'fill="{t["faint"]}">all systems operational</text>')
+
+    a(f'<rect x="20" y="20" width="1140" height="570" rx="16" fill="url(#grain)"/>')
 
     a("</svg>")
     return "\n".join(parts)
