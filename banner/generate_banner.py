@@ -51,21 +51,24 @@ INFO_ROWS = [
 ]
 
 THEMES = {
+    # Black background, blue ink. Both halves share one surface colour
+    # (panel == panel2 == background) so the left and right sides read as the
+    # same material; structure comes from hairlines, not from a lighter panel.
     "dark": dict(
-        bg1="#0B0A07", bg2="#141008", panel="#0D0B07", panel2="#14100A",
-        border="#3E3116", titlebar="#12100A",
-        text="#F6E7C1", muted="#B99A5B", faint="#7C6742",
-        cyan="#E9B949", accent="#E9B949", purple="#F2C45A",
-        red="#F87171", leader="#5A4A28", grid="rgba(233,185,73,0.05)",
-        portrait="#F2C45A", traveller="#FFD479", ok="#3FB950",
+        bg1="#04070C", bg2="#060B14", panel="#05080E", panel2="#05080E",
+        border="#17233A", titlebar="#070B12",
+        text="#DCE7F5", muted="#8497B0", faint="#55677D",
+        cyan="#4D9BFF", accent="#4D9BFF", purple="#4D9BFF",
+        red="#FF6B6B", leader="#2A3A52", grid="rgba(77,155,255,0.05)",
+        portrait="#4D9BFF", traveller="#7CB8FF", ok="#22C55E",
     ),
     "light": dict(
-        bg1="#FBF5E6", bg2="#F5EBD3", panel="#FFFCF2", panel2="#F7EFDA",
-        border="#D8C48E", titlebar="#F7EFDA",
-        text="#241B08", muted="#6E5A2E", faint="#9A8352",
-        cyan="#8A6512", accent="#B8860B", purple="#A9741A",
-        red="#C0392B", leader="#C9B583", grid="rgba(138,101,18,0.06)",
-        portrait="#A9741A", traveller="#8A6512", ok="#0F7B3F",
+        bg1="#F8FAFE", bg2="#F2F6FD", panel="#FFFFFF", panel2="#FFFFFF",
+        border="#D3DEEF", titlebar="#F4F7FD",
+        text="#0B1524", muted="#5A6B85", faint="#8CA0B8",
+        cyan="#1D4ED8", accent="#1D4ED8", purple="#1D4ED8",
+        red="#DC2626", leader="#C3D2E6", grid="rgba(29,78,216,0.05)",
+        portrait="#1D4ED8", traveller="#2563EB", ok="#15803D",
     ),
 }
 
@@ -349,6 +352,8 @@ def build(theme_name, dots, intro_labels, band_labels, bands, travellers):
     # ---- left: VISUAL.MAP portrait frame --------------------------------
     a(f'<rect x="44" y="86" width="420" height="484" rx="12" fill="{t["panel2"]}" '
       f'stroke="{t["border"]}" stroke-width="1"/>')
+    # one hairline between the halves: the split is structural, not tonal
+    a(f'<line x1="472" y1="86" x2="472" y2="570" stroke="{t["border"]}" stroke-width="1"/>')
     a(f'<text x="64" y="110" font-family="{FONT}" font-size="13" font-weight="bold" '
       f'fill="{t["cyan"]}" letter-spacing="2">VISUAL.MAP</text>')
     a(f'<rect x="{OX - 6}" y="{OY - 6}" width="{GRID_W * PITCH + 12}" height="{GRID_H * PITCH + 12}" '

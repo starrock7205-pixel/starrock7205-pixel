@@ -21,15 +21,15 @@ from datetime import date, datetime, timezone
 USER = "starrock7205-pixel"
 OUT = "assets/streak.svg"
 
-BG = "#0A101F"
-PANEL = "#0E1A30"
-BORDER = "#1E3A4C"
-TEXT = "#E2E8F0"
-MUTED = "#94A3B8"
-FAINT = "#64748B"
-CYAN = "#22D3EE"
-PURPLE = "#A78BFA"
-GREEN = "#10B981"
+BG = "#05080E"       # same black as the banner
+PANEL = "#0A0F18"
+BORDER = "#17233A"
+TEXT = "#DCE7F5"
+MUTED = "#8497B0"
+FAINT = "#55677D"
+CYAN = "#4D9BFF"     # banner blue
+PURPLE = "#7CB8FF"
+GREEN = "#22C55E"
 FONT = "'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif"
 
 QUERY = """
@@ -123,7 +123,7 @@ def build(current, longest, total, weeks):
             f'fill="{FAINT}" letter-spacing="1.6">{label}</text>',
             f'<text x="{x}" y="112" font-family="{FONT}" font-size="42" font-weight="bold" '
             f'fill="{colour}">{value}</text>',
-            f'<text x="{x + 8 + len(value) * 24}" y="112" font-family="{FONT}" '
+            f'<text x="{x + 10 + len(value) * 26}" y="112" font-family="{FONT}" '
             f'font-size="12" fill="{MUTED}">{unit}</text>',
         ]
         x += 200
