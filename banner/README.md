@@ -26,8 +26,15 @@ photo.png ──▶ portrait.py ──▶ portrait_dark.npy ──┐
 | `validate_banner.py` | re-derives the dot grid from the emitted SVG and diffs it against the `.npy` |
 | `preview.png` | the four loop states in both themes, rendered from the shipped SVGs |
 
-Palette is blue ink on black (dark theme) and blue ink on white (light theme):
-`#4D9BFF` / `#7CB8FF` on `#05080E`, and `#1D4ED8` / `#2563EB` on `#F8FAFE`.
+Palette is blue ink on a black card (dark theme) and on white (light theme):
+`#4D9BFF` / `#7CB8FF` on `#000000`, and `#1D4ED8` / `#2563EB` on `#FFFFFF`.
+
+The portrait has depth rather than one flat colour: the dot layers are stroked
+with `url(#ramp)`, a four-stop gradient in the portrait's own coordinate space
+(`#B7EEFF` crown → `#4D9BFF` face → `#1C4E90` → `#0A2440` shoulders). A
+`radialGradient` backlight sits *under* the dots so the air between them glows,
+and a corner vignette plus a shoulder fade sit *over* them so the body sinks into
+shadow. A 6px `pattern` tile of 5% dots lays film grain across the whole card.
 Both halves of the terminal share one surface colour — left and right are the
 same material, split by a single hairline rather than a lighter panel. The info
 panel leads with the name as a bold block, then plain label/value rows; the
