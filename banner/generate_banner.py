@@ -10,7 +10,7 @@ Builds dark.svg / light.svg:
         fading, then return (14.2s loop)
       * travellers: ~900 dots morph logo1 -> logo2 -> logo3 -> logo1 via
         optimal transport, hidden during the portrait phase
-  - right: SYSTEM.INFO readout, dotted leaders, LIVE badge, handle pill
+  - right: bold name block, label/value rows, LIVE badge, handle pill
 
 Run: python3 banner/generate_banner.py   (after banner/portrait.py)
 """
@@ -33,8 +33,6 @@ LOOP = 14.2          # s
 INTRO_END = 3.2      # s, loop begins here
 
 INFO_ROWS = [
-    ("Subject", "Boya Yashwanth Kumar"),
-    ("Role", "AI Builder · Solo Founder, Ustaad"),
     ("Origin", "Kurnool, AP / Alampur, Telangana"),
     ("Education", "2nd-Year Intermediate (Class 12)"),
     ("Status", "Building + Learning + Shipping"),
@@ -54,20 +52,20 @@ INFO_ROWS = [
 
 THEMES = {
     "dark": dict(
-        bg1="#0A101F", bg2="#0D1830", panel="#0B1424", panel2="#0E1A30",
-        border="#1E3A4C", titlebar="#0D1B2E",
-        text="#E2E8F0", muted="#94A3B8", faint="#64748B",
-        cyan="#22D3EE", accent="#10B981", purple="#A78BFA",
-        red="#F87171", leader="#475569", grid="rgba(34,211,238,0.05)",
-        portrait="#A78BFA", traveller="#22D3EE",
+        bg1="#0B0A07", bg2="#141008", panel="#0D0B07", panel2="#14100A",
+        border="#3E3116", titlebar="#12100A",
+        text="#F6E7C1", muted="#B99A5B", faint="#7C6742",
+        cyan="#E9B949", accent="#E9B949", purple="#F2C45A",
+        red="#F87171", leader="#5A4A28", grid="rgba(233,185,73,0.05)",
+        portrait="#F2C45A", traveller="#FFD479", ok="#3FB950",
     ),
     "light": dict(
-        bg1="#F8FAFC", bg2="#EFF6FF", panel="#FFFFFF", panel2="#F1F5F9",
-        border="#CBD5E1", titlebar="#F1F5F9",
-        text="#0F172A", muted="#475569", faint="#94A3B8",
-        cyan="#0891B2", accent="#059669", purple="#7C3AED",
-        red="#DC2626", leader="#94A3B8", grid="rgba(8,145,178,0.06)",
-        portrait="#7C3AED", traveller="#0891B2",
+        bg1="#FBF5E6", bg2="#F5EBD3", panel="#FFFCF2", panel2="#F7EFDA",
+        border="#D8C48E", titlebar="#F7EFDA",
+        text="#241B08", muted="#6E5A2E", faint="#9A8352",
+        cyan="#8A6512", accent="#B8860B", purple="#A9741A",
+        red="#C0392B", leader="#C9B583", grid="rgba(138,101,18,0.06)",
+        portrait="#A9741A", traveller="#8A6512", ok="#0F7B3F",
     ),
 }
 
@@ -320,15 +318,6 @@ def straightness_metric(labels):
 
 
 # ---------------------------------------------------------------- svg parts
-def dotted_leader(x1, x2, y, color):
-    dots = []
-    x = x1
-    while x <= x2:
-        dots.append(f'<circle cx="{x:.1f}" cy="{y}" r="1.3" fill="{color}" opacity="0.55"/>')
-        x += 7
-    return "".join(dots)
-
-
 def build(theme_name, dots, intro_labels, band_labels, bands, travellers):
     t = THEMES[theme_name]
     parts = []
@@ -417,32 +406,43 @@ def build(theme_name, dots, intro_labels, band_labels, bands, travellers):
           f"</circle>")
     a("</g>")
 
-    # ---- right: SYSTEM.INFO ---------------------------------------------
+    # ---- right: name block + detail rows --------------------------------
+    # No dotted leaders: at README scale they read as a smear of slashes, so
+    # the structure comes from a bold name block, a rule, and label/value
+    # columns instead.
     rx, rw = 484, 652
     right_edge = rx + rw - 24
-    a(f'<text x="{rx}" y="110" font-family="{FONT}" font-size="13" font-weight="bold" '
-      f'fill="{t["cyan"]}" letter-spacing="2">SYSTEM.INFO</text>')
-    y = 136
-    for i, (label, value) in enumerate(INFO_ROWS):
-        label_end = rx + len(label) * CHAR_W
+    a(f'<text x="{right_edge}" y="110" font-family="{FONT}" font-size="11" font-weight="bold" '
+      f'fill="{t["faint"]}" letter-spacing="2.6" text-anchor="end">SYSTEM.INFO</text>')
+
+    a(f'<text x="{rx}" y="126" font-family="{FONT}" font-size="27" font-weight="bold" '
+      f'letter-spacing="0.4" fill="{t["text"]}">Boya Yashwanth Kumar</text>')
+    a(f'<text x="{rx}" y="150" font-family="{FONT}" font-size="14" font-weight="bold" '
+      f'fill="{t["cyan"]}">AI Builder · Solo Founder of Ustaad · Google Student Ambassador</text>')
+    a(f'<line x1="{rx}" y1="166" x2="{right_edge}" y2="166" stroke="{t["border"]}" '
+      f'stroke-width="1.5"/>')
+
+    y = 192
+    for label, value in INFO_ROWS:
         value_w = len(value) * CHAR_W
-        value_start = right_edge - value_w
-        a(f'<text x="{rx}" y="{y}" font-family="{FONT}" font-size="14" fill="{t["muted"]}">{esc(label)}</text>'
-          f"{dotted_leader(label_end + 10, value_start - 10, y - 4, t['leader'])}"
-          f'<text x="{right_edge}" y="{y}" font-family="{FONT}" font-size="14" fill="{t["text"]}" '
-          f'text-anchor="end" textLength="{value_w:.0f}" lengthAdjust="spacingAndGlyphs">{esc(value)}</text>')
-        y += 23
-    y += 4
+        a(f'<text x="{rx}" y="{y}" font-family="{FONT}" font-size="11" font-weight="bold" '
+          f'fill="{t["muted"]}" letter-spacing="1.5">{esc(label.upper())}</text>'
+          f'<text x="{right_edge}" y="{y}" font-family="{FONT}" font-size="14" font-weight="bold" '
+          f'fill="{t["text"]}" text-anchor="end" textLength="{value_w:.0f}" '
+          f'lengthAdjust="spacingAndGlyphs">{esc(value)}</text>')
+        y += 22
+    y += 6
     a(f'<line x1="{rx}" y1="{y}" x2="{right_edge}" y2="{y}" stroke="{t["border"]}" stroke-width="1"/>')
-    pill_y = y + 14
+    pill_y = y + 12
     pill_text = "@" + HANDLE
     pill_w = len(pill_text) * CHAR_W + 32
     a(f'<rect x="{right_edge - pill_w:.0f}" y="{pill_y}" width="{pill_w:.0f}" height="30" rx="15" '
       f'fill="none" stroke="{t["accent"]}" stroke-width="1.5"/>'
       f'<text x="{right_edge:.0f}" y="{pill_y + 20}" font-family="{FONT}" font-size="14" '
       f'font-weight="bold" fill="{t["accent"]}" text-anchor="end">{esc(pill_text)}</text>'
-      f'<text x="{rx}" y="{pill_y + 20}" font-family="{FONT}" font-size="12" fill="{t["faint"]}">'
-      f'● all systems operational</text>')
+      f'<circle cx="{rx + 5}" cy="{pill_y + 15}" r="4" fill="{t["ok"]}"/>'
+      f'<text x="{rx + 18}" y="{pill_y + 20}" font-family="{FONT}" font-size="12" '
+      f'fill="{t["faint"]}">all systems operational</text>')
 
     a("</svg>")
     return "\n".join(parts)
