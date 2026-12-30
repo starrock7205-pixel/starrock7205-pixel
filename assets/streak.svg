@@ -3,7 +3,7 @@
 <rect x="0.75" y="0.75" width="1178.5" height="148.5" rx="12" fill="#05080E" stroke="#17233A" stroke-width="1.5"/>
 <text x="28" y="32" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="13" font-weight="bold" fill="#4D9BFF" letter-spacing="2.4">STREAK.STATS</text>
 <text x="28" y="66" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="11" fill="#55677D" letter-spacing="1.6">CURRENT STREAK</text>
-<text x="28" y="112" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="42" font-weight="bold" fill="#22C55E">3</text>
+<text x="28" y="112" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="42" font-weight="bold" fill="#22C55E">0</text>
 <text x="64" y="112" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="12" fill="#8497B0">days</text>
 <text x="228" y="66" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="11" fill="#55677D" letter-spacing="1.6">LONGEST STREAK</text>
 <text x="228" y="112" font-family="'Segoe UI', Ubuntu, 'DejaVu Sans', sans-serif" font-size="42" font-weight="bold" fill="#7CB8FF">3</text>
