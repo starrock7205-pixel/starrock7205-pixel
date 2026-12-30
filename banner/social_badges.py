@@ -34,7 +34,7 @@ BADGES = [
     ("LinkedIn", "linkedin", "https://www.linkedin.com/in/b-yashwanth-kumar-162264302", "#0A66C2", "#0A66C2"),
     ("Instagram", "instagram", "https://www.instagram.com/yashwanth_kumar_az/", "#A78BFA", None),
     ("X", "x", "https://x.com/finixrk4f", "#22D3EE", None),
-    ("Email", "gmail", "mailto:starrock7205@gmail.com", "#10B981", None),
+    ("Email", "gmail", "mailto:byashwanthkumar3329@gmail.com", "#10B981", None),
     ("Portfolio", "googlechrome", "https://yashwanthkumar.surge.sh", "#38BDF8", None),
 ]
 

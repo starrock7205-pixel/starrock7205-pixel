@@ -26,7 +26,7 @@ PITCH = 1.3          # px per grid cell
 PH = 1.35            # run height (> PITCH so dense areas stay solid, no row hairlines)
 OX, OY = 59, 118     # portrait origin in SVG coords
 CHAR_W = 8.4         # px per char at 14px monospace
-HANDLE = "starrock7205-pixel"
+HANDLE = "yash3329"
 N_INTRO, N_BANDS, N_TRAV = 60, 94, 900
 CHUNK = 4            # dots per animation-labelled chunk (see runs_from_dots)
 LOOP = 14.2          # s
@@ -42,7 +42,7 @@ INFO_ROWS = [
     ("Core.Backend", "Django · Workers · MCP · Node/REST"),
     ("Core.Database", "Sheets API · JSON Guardrails · SQLite"),
     ("Core.Infra", "GitHub Pages · Vercel · Cloudflare · Surge"),
-    ("Grid.Mail", "starrock7205@gmail.com"),
+    ("Grid.Mail", "byashwanthkumar3329@gmail.com"),
     ("Grid.Portfolio", "yashwanthkumar.surge.sh"),
     ("Grid.LinkedIn", "/in/b-yashwanth-kumar-162264302"),
     ("Grid.Instagram", "@yashwanth_kumar_az"),

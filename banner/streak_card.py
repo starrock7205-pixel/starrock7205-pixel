@@ -18,7 +18,7 @@ import sys
 import urllib.request
 from datetime import date, datetime, timezone
 
-USER = "starrock7205-pixel"
+USER = "yash3329"
 OUT = "assets/streak.svg"
 
 BG = "#05080E"       # same black as the banner
