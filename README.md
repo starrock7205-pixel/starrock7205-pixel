@@ -40,7 +40,7 @@ Building + Learning + Shipping **AI Security & Agents** — one commit at a time
     <td width="50%" valign="top">
       <a href="https://github.com/yash3329/OBSIDIAN-O"><b>OBSIDIAN-O</b></a><br/>
       <sub>Offline-first AI red-teaming &amp; MCP server security auditing — finds tool vulnerabilities, Unicode smuggling, multilingual safety gaps. Ships diff patches and PASS/BLOCK dossiers.</sub><br/>
-      <sub><code>Python</code> · AI security · MCP</sub>
+      <sub><code>Python</code> · AI security · MCP<br/><sub><a href="https://github.com/yash3329/OBSIDIAN-O">CLI tool (source) →</a></sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/yash3329/ustaad-ai"><b>ustaad-ai</b></a><br/>
