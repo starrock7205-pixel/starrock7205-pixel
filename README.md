@@ -60,6 +60,37 @@ Building + Learning + Shipping **AI Security & Agents** — one commit at a time
       <sub><code>TypeScript</code> · on-device AI<br/><sub><a href="https://yash3329.github.io/snapdragon-offline-agent/">live demo →</a></sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/yash3329/-scanlens-ai"><b>ScanLens</b></a><br/>
+      <sub>Keyless product-label scanner — barcodes and label photos are read in the browser, ingredient and allergen analysis runs locally, Open Food Facts only for lookups.</sub><br/>
+      <sub><code>HTML</code> · barcode · on-device OCR<br/><sub><a href="https://yash3329.github.io/-scanlens-ai/">live demo →</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/yash3329/Loom-Link-"><b>Loom Dost</b></a><br/>
+      <sub>Voice-first, zero-hallucination agentic commerce for rural handloom weavers — explains every term and price in the weaver's own language, with the artisan in control.</sub><br/>
+      <sub><code>TypeScript</code> · voice · agentic commerce<br/><sub><a href="https://yash3329.github.io/Loom-Link-/">live demo →</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/yash3329/Paytm-Flow-AI"><b>Paytm Flow AI</b></a><br/>
+      <sub>Autonomous fintech orchestration — predictive payment routing, conversational merchant analytics and a zero-dependency single-file checkout.</sub><br/>
+      <sub><code>HTML</code> · fintech · routing<br/><sub><a href="https://yash3329.github.io/Paytm-Flow-AI/">live demo →</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/yash3329/bolkhata"><b>BolKhata</b></a><br/>
+      <sub>Voice-first kirana khata with a deterministic money core — the parser, Zero-Mutation Shield and ledger all run in the browser.</sub><br/>
+      <sub><code>JavaScript</code> · voice · ledger<br/><sub><a href="https://yash3329.github.io/bolkhata/">live demo →</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/yash3329/vyaparsetu"><b>VyaparSetu</b></a><br/>
+      <sub>Multilingual B2B MSME trade engine — dense plus sparse semantic matching across Telugu, Hindi and English, with local GST invoice previews.</sub><br/>
+      <sub><code>Python</code> · multilingual · retrieval<br/><sub><a href="https://yash3329.github.io/vyaparsetu/">live demo →</a></sub>
+    </td>
+  </tr>
 </table>
 
 <div align="center"><sub><a href="https://github.com/yash3329?tab=repositories">all repositories →</a></sub></div>
