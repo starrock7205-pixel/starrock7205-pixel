@@ -90,6 +90,11 @@ Building + Learning + Shipping **AI Security & Agents** — one commit at a time
       <sub>Multilingual B2B MSME trade engine — dense plus sparse semantic matching across Telugu, Hindi and English, with local GST invoice previews.</sub><br/>
       <sub><code>Python</code> · multilingual · retrieval<br/><sub><a href="https://yash3329.github.io/vyaparsetu/">live demo →</a></sub>
     </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/yash3329/claimguard"><b>claimguard</b></a><br/>
+      <sub>Token-efficient, source-grounded verification and auto-correction layer for AI agents — every claim comes back with an evidence link instead of a confident guess.</sub><br/>
+      <sub><code>TypeScript</code> · AI agents · verification<br/><sub><a href="https://claimguard-blush.vercel.app/">live demo →</a></sub>
+    </td>
   </tr>
 </table>
 
